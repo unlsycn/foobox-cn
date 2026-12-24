@@ -910,19 +910,7 @@ oItem = function(playlist, row_index, type, handle, track_index, group_index, tr
 				};
 				if (!cTouch.down || (cTouch.down && cTouch.down_id == cTouch.up_id)) {
 					if (this.rating_hover && this.metadb) {
-						// Rating
-						let handle_list = new FbMetadbHandleList(this.metadb);
-						// Rate to database statistics brought by foo_playcount.dll
-						if (this.l_rating != this.rating) {
-							if (cfg_map.rating2tag && this.tracktype < 2) handle_list.UpdateFileInfoFromJSON(JSON.stringify({"RATING" : this.l_rating}));
-							fb.RunContextCommandWithMetadb("播放统计信息/等级/" + ((this.l_rating == 0) ? "<未设置>" : this.l_rating), this.metadb) || fb.RunContextCommandWithMetadb("Playback Statistics/Rating/" + ((this.l_rating == 0) ? "<not set>" : this.l_rating), this.metadb);
-							this.rating = this.l_rating;
-						}
-						else {
-							if (cfg_map.rating2tag && this.tracktype < 2) handle_list.UpdateFileInfoFromJSON(JSON.stringify({"RATING" : ""}));
-							fb.RunContextCommandWithMetadb("播放统计信息/等级/<未设置>", this.metadb) || fb.RunContextCommandWithMetadb("Playback Statistics/Rating/<not set>", this.metadb);
-							this.rating = 0;
-						};
+						setTrackRating(this.metadb, this.l_rating == this.rating ? 0 : this.l_rating, cfg_map.rating2tag && this.tracktype < 2);
 					}
 					else if (this.mood_hover) {
 						// Mood

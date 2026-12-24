@@ -2220,7 +2220,7 @@ function on_mouse_lbtn_down(x, y) {
 function on_mouse_lbtn_up(x, y) {
 	if(y < upperh){
 		CoverDisplay.OnMouseUp && CoverDisplay.OnMouseUp(x, y);
-		if(infofull){
+		if(infofull && show_rating){
 			for (var i = 1; i < rbutton.length + 1; i++) {
 				rbutton[i - 1].MouseUp(x, y, i);
 			}
@@ -2491,15 +2491,7 @@ function ButtonUI_R() {
 
 	this.MouseUp = function(x, y, i) {
 		if (currentMetadb && x > this.x && x < this.x + this.width && y > this.y && y < this.y + this.height) {
-			let handle_list = new FbMetadbHandleList(currentMetadb);
-			var derating_flag = (i == rating ? true : false);
-			if (derating_flag) {
-				if (cfg_map.rating2tag && tracktype < 2) handle_list.UpdateFileInfoFromJSON(JSON.stringify({"RATING" : ""}));
-				fb.RunContextCommandWithMetadb("播放统计信息/等级/" + "<未设置>", currentMetadb);
-			} else {
-				if (cfg_map.rating2tag && tracktype < 2) handle_list.UpdateFileInfoFromJSON(JSON.stringify({"RATING" : i}));
-				fb.RunContextCommandWithMetadb("播放统计信息/等级/" + i, currentMetadb);
-			}
+			setTrackRating(currentMetadb, i == rating ? 0 : i, cfg_map.rating2tag && tracktype < 2);
 		}
 	}
 }

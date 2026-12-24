@@ -1,5 +1,18 @@
 ﻿//common script
 
+function setTrackRating(metadb, value, writeTag) {
+	// foobar2000 和 foo_playcount 的菜单语言可能不同。
+	const level = value || "<未设置>";
+	const applied = fb.RunContextCommandWithMetadb("播放统计信息/等级/" + level, metadb, 8)
+		|| fb.RunContextCommandWithMetadb("Playback Statistics/等级/" + level, metadb, 8)
+		|| fb.RunContextCommandWithMetadb("Playback Statistics/Rating/" + (value || "<not set>"), metadb, 8);
+	if (writeTag) {
+		new FbMetadbHandleList(metadb).UpdateFileInfoFromJSON(JSON.stringify({RATING: value || ""}));
+	} else if (!applied) {
+		fb.ShowPopupMessage("未找到播放统计的等级命令，请检查 foo_playcount。", "foobox");
+	}
+}
+
 function RGBA(r, g, b, a) {
 	return ((a << 24) | (r << 16) | (g << 8) | (b));
 }
